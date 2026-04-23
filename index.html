@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sanatan Gharwapsi Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+:root{
+  --sf:#E8751A;--sfm:#F08A35;--sfl:#FFF0D4;
+  --cr:#FDF5E6;--cr2:#F5E6CC;--cr3:#EDDCB4;
+  --wh:#FFF8EC;
+  --ink:#1A0E06;--ink2:#3D2008;--ink3:#7A5430;--ink4:#B89050;
+  --gold:#C09A2E;--goldl:#E4C568;
+  --jade:#5B9A87;--jadel:#A8C5BB;
+  --dk:#0C1A10;--dk2:#071009;
+  --ease:cubic-bezier(.25,.46,.45,.94);
+}
+body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"DM Sans",sans-serif;background:var(--cr);color:var(--ink);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.page{display:none;opacity:0;transform:translateY(14px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.page.active{display:block;opacity:1;transform:none}
+
+/* NAV */
+#nav{position:fixed;top:0;left:0;right:0;z-index:9000;height:68px;display:flex;align-items:center;padding:0 48px;background:rgba(253,245,230,.72);backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8);border-bottom:1px solid rgba(192,154,46,.18);transition:background .4s,box-shadow .4s}
+#nav.dh{background:rgba(12,26,16,.55);border-bottom-color:rgba(228,197,104,.15)}
+#nav.sc{background:rgba(253,245,230,.96);box-shadow:0 1px 0 rgba(192,154,46,.12),0 4px 30px rgba(0,0,0,.07)}
+#nav.dh.sc{background:rgba(12,26,16,.94)}
+.nlogo{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;color:var(--sf);letter-spacing:.01em;cursor:pointer;text-decoration:none;display:flex;flex-direction:column;line-height:1;flex-shrink:0}
+.nlogo span{font-size:9px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink4);margin-top:3px;font-family:system-ui,sans-serif}
+#nav.dh .nlogo span{color:rgba(228,197,104,.5)}
+.nc{flex:1;display:flex;justify-content:center;align-items:center;gap:4px}
+.nl{font-size:13.5px;font-weight:500;color:var(--ink2);text-decoration:none;padding:7px 14px;border-radius:8px;transition:background .2s,color .2s;cursor:pointer;letter-spacing:-.01em}
+.nl:hover,.nl.al{background:rgba(232,117,26,.1);color:var(--sf)}
+#nav.dh .nl{color:rgba(228,197,104,.85)}
+#nav.dh .nl:hover,.nm.open #nav.dh .nmb{background:rgba(228,197,104,.12);color:var(--goldl)}
+
+/* MORE DROPDOWN — JS-controlled via .open class */
+.nm{position:relative}
+.nmb{display:flex;align-items:center;gap:5px;cursor:pointer;user-select:none;padding:7px 14px;border-radius:8px;font-size:13.5px;font-weight:500;color:var(--ink2);transition:background .2s,color .2s}
+.nmb:hover,.nm.open .nmb{background:rgba(232,117,26,.1);color:var(--sf)}
+#nav.dh .nmb{color:rgba(228,197,104,.85)}
+#nav.dh .nmb:hover,#nav.dh .nm.open .nmb{background:rgba(228,197,104,.12);color:var(--goldl)}
+.nmb svg{transition:transform .25s;flex-shrink:0}
+.nm.open .nmb svg{transform:rotate(180deg)}
+.nd{position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%) translateY(-8px);background:var(--wh);border:1px solid rgba(192,154,46,.18);border-radius:14px;padding:8px;min-width:180px;box-shadow:0 12px 48px rgba(12,26,16,.14),0 2px 8px rgba(12,26,16,.06);opacity:0;pointer-events:none;transition:opacity .22s var(--ease),transform .22s var(--ease);z-index:9999}
+.nm.open .nd{opacity:1;pointer-events:auto;transform:translateX(-50%) translateY(0)}
+.nd a{display:block;padding:10px 14px;border-radius:9px;font-size:13.5px;font-weight:500;color:var(--ink2);text-decoration:none;cursor:pointer;transition:background .15s,color .15s;letter-spacing:-.01em}
+.nd a:hover{background:var(--sfl);color:var(--sf)}
+
+.nr{display:flex;align-items:center;gap:12px;flex-shrink:0}
+.bsl{font-size:13.5px;font-weight:500;color:var(--ink2);padding:8px 16px;border-radius:8px;border:1px solid rgba(192,154,46,.25);background:transparent;cursor:pointer;transition:all .2s;letter-spacing:-.01em}
+.bsl:hover{background:var(--cr2);border-color:rgba(192,154,46,.4)}
+#nav.dh .bsl{color:rgba(228,197,104,.8);border-color:rgba(228,197,104,.2);background:rgba(228,197,104,.06)}
+#nav.dh .bsl:hover{background:rgba(228,197,104,.13)}
+.bdn{font-size:13.5px;font-weight:600;background:var(--sf);color:var(--wh);padding:9px 22px;border-radius:9px;border:none;cursor:pointer;letter-spacing:-.01em;box-shadow:0 2px 12px rgba(232,117,26,.4);transition:background .2s,transform .15s,box-shadow .2s}
+.bdn:hover{background:var(--sfm);transform:translateY(-1px);box-shadow:0 6px 20px rgba(232,117,26,.5)}
+
+/* HERO */
+.ph{position:relative;height:100vh;min-height:600px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.phb{position:absolute;inset:0;background-size:cover;background-position:center;filter:brightness(.32);transform:scale(1.05);will-change:transform}
+.pho{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(12,26,16,.2) 0%,rgba(12,26,16,.04) 40%,rgba(12,26,16,.82) 100%)}
+.phc{position:relative;text-align:center;color:var(--wh);max-width:820px;padding:0 24px;animation:fu .9s var(--ease) both}
+@keyframes fu{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hk{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--goldl);margin-bottom:18px;display:inline-flex;align-items:center;gap:10px}
+.hk::before,.hk::after{content:'';width:28px;height:1px;background:var(--goldl);display:inline-block}
+.hh{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(56px,9vw,100px);font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--wh);margin-bottom:18px}
+.hh em{font-style:italic;color:var(--goldl)}
+.hl{font-size:17px;font-weight:300;color:rgba(253,245,230,.75);line-height:1.7;max-width:560px;margin:0 auto 36px;letter-spacing:-.01em}
+.hctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.bpp{font-size:14px;font-weight:600;background:var(--sf);color:var(--wh);padding:13px 32px;border-radius:10px;border:none;cursor:pointer;box-shadow:0 4px 24px rgba(232,117,26,.5);transition:transform .2s,box-shadow .2s,background .2s;text-decoration:none;display:inline-block;letter-spacing:-.01em}
+.bpp:hover{background:var(--sfm);transform:translateY(-2px);box-shadow:0 8px 32px rgba(232,117,26,.55)}
+.bpg{font-size:14px;font-weight:500;background:rgba(228,197,104,.12);color:var(--wh);padding:13px 32px;border-radius:10px;border:1px solid rgba(228,197,104,.3);cursor:pointer;backdrop-filter:blur(8px);transition:background .2s,border-color .2s;text-decoration:none;display:inline-block;letter-spacing:-.01em}
+.bpg:hover{background:rgba(228,197,104,.22);border-color:rgba(228,197,104,.5)}
+.shi{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(228,197,104,.45);font-size:10px;font-weight:500;letter-spacing:.15em;text-transform:uppercase}
+.shl{width:1px;height:44px;background:linear-gradient(to bottom,rgba(228,197,104,.7),transparent);animation:sl 1.8s ease-in-out infinite}
+@keyframes sl{0%,100%{opacity:.6}50%{opacity:1}}
+
+/* SECTIONS */
+.sc{padding:100px 48px}
+.con{max-width:1200px;margin:0 auto}
+.kk{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--sf);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kk::before{content:'';width:24px;height:1.5px;background:var(--sf);display:inline-block;flex-shrink:0}
+.kk.inv::before{background:var(--goldl)}.kk.inv{color:var(--goldl)}
+.h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(36px,5vw,58px);font-weight:600;line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin-bottom:20px}
+.h2 em{font-style:italic;color:var(--sf)}
+.h2.li{color:var(--wh)}.h2.li em{color:var(--goldl)}
+.bt{font-size:16px;font-weight:300;line-height:1.75;color:var(--ink3);letter-spacing:-.01em}
+.bt b,.bt strong{color:var(--ink);font-weight:600}
+.jade-sep{display:block;width:48px;height:2.5px;background:linear-gradient(90deg,var(--jade),var(--jadel));border-radius:2px;margin:20px 0}
+
+/* STATS */
+.sst{background:var(--dk);position:relative;overflow:hidden}
+.sst::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(192,154,46,.03) 0,rgba(192,154,46,.03) 1px,transparent 1px,transparent 80px),repeating-linear-gradient(0deg,rgba(192,154,46,.03) 0,rgba(192,154,46,.03) 1px,transparent 1px,transparent 80px)}
+.ssi{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.sc2{padding:32px 24px;text-align:center;border-right:1px solid rgba(228,197,104,.08);transition:background .25s}
+.sc2:last-child{border-right:none}
+.sc2:hover{background:rgba(228,197,104,.05)}
+.sn{font-family:"Cormorant Garamond",Georgia,serif;font-size:52px;font-weight:600;color:var(--goldl);line-height:1;display:block;letter-spacing:-.02em}
+.sl2{font-size:11.5px;font-weight:500;color:rgba(228,197,104,.4);letter-spacing:.06em;text-transform:uppercase;margin-top:8px}
+
+/* VISION */
+.vg{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.vi{position:relative;height:560px}
+.vim{position:absolute;top:0;right:0;width:75%;height:80%;object-fit:cover;border-radius:3px;box-shadow:0 32px 80px rgba(12,26,16,.18)}
+.via{position:absolute;bottom:0;left:0;width:50%;height:52%;object-fit:cover;border-radius:3px;box-shadow:0 20px 60px rgba(12,26,16,.14)}
+.vib{position:absolute;top:50%;right:-24px;transform:translateY(-50%);background:var(--sf);color:var(--wh);padding:20px 22px;border-radius:4px;font-family:"Cormorant Garamond",Georgia,serif;font-size:40px;font-weight:700;line-height:1;box-shadow:0 12px 40px rgba(232,117,26,.45);text-align:center}
+.vib small{display:block;font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-top:4px;opacity:.85}
+
+/* OBJECTIVES */
+.odk{background:var(--dk);position:relative;overflow:hidden}
+.odk::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% 100%,rgba(192,154,46,.08) 0%,transparent 70%)}
+.og{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.oc{background:rgba(228,197,104,.04);border:1px solid rgba(228,197,104,.08);border-radius:14px;padding:28px 20px;transition:background .3s,border-color .3s,transform .3s;cursor:default}
+.oc:hover{background:rgba(91,154,135,.12);border-color:rgba(91,154,135,.35);transform:translateY(-4px)}
+.on{font-family:"Cormorant Garamond",Georgia,serif;font-size:44px;font-weight:300;color:rgba(228,197,104,.1);line-height:1;margin-bottom:14px;transition:color .3s}
+.oc:hover .on{color:rgba(91,154,135,.35)}
+.op{font-size:13.5px;font-weight:300;color:rgba(228,197,104,.55);line-height:1.7;letter-spacing:-.01em}
+.op b{color:rgba(253,245,230,.9);font-weight:600}
+
+/* GALLERY SCROLL */
+.gsw{overflow:hidden;padding:56px 0;background:var(--cr2)}
+.gt{display:flex;gap:14px;width:max-content;animation:sx 36s linear infinite}
+.gt:hover{animation-play-state:paused}
+@keyframes sx{to{transform:translateX(-50%)}}
+.gi{width:300px;height:200px;object-fit:cover;border-radius:10px;flex-shrink:0;display:block;transition:transform .4s}
+.gi:hover{transform:scale(1.03)}
+
+/* ROLE */
+.rg{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.riw{position:relative;border-radius:16px;overflow:hidden}
+.riw img{width:100%;height:520px;object-fit:cover;display:block}
+.riw::after{content:'Join the Movement';position:absolute;top:24px;left:0;background:var(--sf);color:var(--wh);padding:8px 20px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:0 6px 6px 0}
+.rit{display:flex;flex-direction:column;gap:14px;margin:28px 0}
+.ri{display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:var(--cr2);border-radius:12px;border:1px solid transparent;transition:border-color .25s,background .25s}
+.ri:hover{border-color:rgba(232,117,26,.22);background:var(--cr)}
+.rd{width:8px;height:8px;border-radius:50%;background:var(--jade);flex-shrink:0;margin-top:5px}
+.ri p{font-size:14px;font-weight:400;color:var(--ink2);line-height:1.65;letter-spacing:-.01em}
+.ri p b{color:var(--ink);font-weight:600}
+.rn{background:var(--dk);color:rgba(228,197,104,.7);padding:20px 22px;border-radius:12px;font-size:13.5px;line-height:1.7;border-left:3px solid var(--goldl)}
+.rn b{color:var(--goldl)}
+
+/* CTA */
+.ctab{background:var(--sf);padding:80px 48px;position:relative;overflow:hidden;text-align:center}
+.ctab::before{content:'';position:absolute;top:-60%;left:-10%;width:500px;height:500px;border-radius:50%;background:rgba(228,197,104,.08)}
+.ctab::after{content:'';position:absolute;bottom:-50%;right:-5%;width:400px;height:400px;border-radius:50%;background:rgba(12,26,16,.08)}
+.ctab h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:clamp(36px,5vw,60px);font-weight:600;color:var(--wh);margin-bottom:14px;letter-spacing:-.02em;position:relative;z-index:1}
+.ctab p{font-size:17px;font-weight:300;color:rgba(253,245,230,.82);margin-bottom:32px;position:relative;z-index:1}
+.bwh{font-size:14px;font-weight:700;background:var(--wh);color:var(--sf);padding:14px 38px;border-radius:10px;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(12,26,16,.18);transition:transform .2s,box-shadow .2s;text-decoration:none;display:inline-block;letter-spacing:-.01em;position:relative;z-index:1}
+.bwh:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(12,26,16,.24)}
+
+/* NEWS DARK */
+.nbg{background:var(--dk)}
+.ngd{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:52px}
+.nc2{background:rgba(228,197,104,.04);border:1px solid rgba(228,197,104,.08);border-radius:16px;overflow:hidden;transition:transform .3s,border-color .3s}
+.nc2:hover{transform:translateY(-6px);border-color:rgba(91,154,135,.35)}
+.nci{width:100%;height:200px;object-fit:cover;display:block;transition:transform .4s}
+.nc2:hover .nci{transform:scale(1.04)}
+.ncb{padding:22px}
+.ntag{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--goldl);margin-bottom:10px}
+.ntt{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;color:var(--wh);line-height:1.3;margin-bottom:10px}
+.nex{font-size:13.5px;font-weight:300;color:rgba(228,197,104,.5);line-height:1.65}
+.nme{font-size:11.5px;color:rgba(228,197,104,.28);margin-top:14px}
+.nlk{display:inline-flex;align-items:center;gap:5px;color:var(--jadel);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;margin-top:14px;transition:gap .2s;cursor:pointer}
+.nlk:hover{gap:9px}
+
+/* FOOTER */
+.ft{background:var(--dk2);padding:72px 48px 0}
+.ftg{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:56px;padding-bottom:60px;border-bottom:1px solid rgba(228,197,104,.07)}
+.ft p{font-size:14px;font-weight:300;color:rgba(228,197,104,.4);line-height:1.75;margin:16px 0 24px}
+.fso{display:flex;gap:10px}
+.fs{width:36px;height:36px;border-radius:50%;border:1px solid rgba(228,197,104,.14);display:flex;align-items:center;justify-content:center;color:rgba(228,197,104,.45);font-size:13px;text-decoration:none;font-weight:700;transition:all .2s}
+.fs:hover{background:var(--sf);border-color:var(--sf);color:var(--wh)}
+.fc h5{font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(228,197,104,.28);margin-bottom:18px}
+.fc ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.fc ul li a,.fc ul li span{font-size:14px;font-weight:300;color:rgba(228,197,104,.5);text-decoration:none;cursor:pointer;transition:color .2s;display:block}
+.fc ul li a:hover,.fc ul li span:hover{color:var(--jadel)}
+.ftb{max-width:1200px;margin:0 auto;padding:20px 0;display:flex;justify-content:space-between;align-items:center}
+.ftb p{font-size:12.5px;color:rgba(228,197,104,.22)}
+.ftb span{font-size:13px;color:rgba(228,197,104,.22);letter-spacing:.05em}
+
+/* EVENTS */
+.esg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+.evc{background:var(--wh);border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(12,26,16,.06),0 0 0 1px rgba(192,154,46,.08);transition:transform .3s,box-shadow .3s}
+.evc:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(12,26,16,.12)}
+.evi{width:100%;height:210px;object-fit:cover;display:block;transition:transform .4s}
+.evc:hover .evi{transform:scale(1.03)}
+.evb{padding:22px}
+.evd{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sf);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.evd::before{content:'';width:18px;height:1.5px;background:var(--sf)}
+.evt{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:10px}
+.evx{font-size:13.5px;font-weight:300;color:var(--ink3);line-height:1.65}
+.evl{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--jade);text-decoration:none;letter-spacing:.04em;margin-top:16px;transition:gap .2s}
+.evl:hover{gap:10px}
+.emp{grid-column:1/-1;text-align:center;padding:60px;font-family:"Cormorant Garamond",Georgia,serif;font-size:28px;font-weight:300;font-style:italic;color:var(--ink4)}
+
+/* ABOUT */
+.aig{display:grid;grid-template-columns:1fr 1fr;gap:88px;align-items:center}
+.aim{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.aim img{width:100%;height:190px;object-fit:cover;border-radius:10px}
+.aim img:first-child{height:260px;grid-column:1/-1}
+.apk{background:var(--dk);padding:100px 48px}
+.pgd{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+.pc{background:rgba(228,197,104,.04);border:1px solid rgba(228,197,104,.07);border-radius:16px;padding:36px 28px;transition:background .3s,border-color .3s,transform .3s}
+.pc:hover{background:rgba(91,154,135,.1);border-color:rgba(91,154,135,.28);transform:translateY(-4px)}
+.pi{width:48px;height:48px;border-radius:12px;background:rgba(91,154,135,.18);display:flex;align-items:center;justify-content:center;margin-bottom:20px;font-size:22px}
+.pc:nth-child(2) .pi{background:rgba(232,117,26,.15)}
+.pc:nth-child(3) .pi{background:rgba(192,154,46,.15)}
+.pt{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;font-weight:600;color:var(--wh);margin-bottom:12px}
+.pd{font-size:14px;font-weight:300;color:rgba(228,197,104,.5);line-height:1.7}
+.ast{background:var(--sfl);padding:80px 48px}
+.asg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
+.as{text-align:center;padding:36px;background:var(--wh);border-radius:16px;box-shadow:0 2px 20px rgba(192,154,46,.14);border:1px solid rgba(192,154,46,.12)}
+.asn{font-family:"Cormorant Garamond",Georgia,serif;font-size:64px;font-weight:600;color:var(--sf);line-height:1}
+.asl{font-size:13px;font-weight:500;color:var(--ink2);margin-top:8px;letter-spacing:.04em}
+
+/* PARTNERS */
+.pgr{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:52px}
+.pca{background:var(--wh);border-radius:16px;padding:36px 24px;border:1px solid rgba(192,154,46,.1);text-align:center;box-shadow:0 2px 12px rgba(12,26,16,.04);transition:transform .3s,box-shadow .3s,border-color .3s}
+.pca:hover{transform:translateY(-4px);box-shadow:0 16px 48px rgba(12,26,16,.1);border-color:rgba(91,154,135,.3)}
+.plo{width:72px;height:72px;border-radius:18px;background:var(--sfl);margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-weight:600;color:var(--sf)}
+.pna{font-family:"Cormorant Garamond",Georgia,serif;font-size:18px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.pty{font-size:12px;font-weight:500;color:var(--ink4);letter-spacing:.08em;text-transform:uppercase}
+.pjn{padding:100px 48px;background:var(--dk)}
+.jbx{max-width:700px;margin:0 auto;text-align:center;background:rgba(228,197,104,.04);border:1px solid rgba(228,197,104,.1);border-radius:24px;padding:60px}
+
+/* GALLERY PAGE */
+.gpm{columns:3;column-gap:16px;margin-top:52px}
+.gait{break-inside:avoid;margin-bottom:16px;border-radius:12px;overflow:hidden;cursor:zoom-in;position:relative}
+.gait img{width:100%;display:block;transition:transform .4s}
+.gait:hover img{transform:scale(1.04)}
+.gaov{position:absolute;inset:0;background:rgba(12,26,16,0);display:flex;align-items:center;justify-content:center;transition:background .3s}
+.gait:hover .gaov{background:rgba(12,26,16,.35)}
+.gaov span{font-size:28px;color:var(--wh);opacity:0;transform:scale(.8);transition:opacity .3s,transform .3s}
+.gait:hover .gaov span{opacity:1;transform:scale(1)}
+
+/* BLOGS */
+.blg{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:52px}
+.blc{background:var(--wh);border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(12,26,16,.06),0 0 0 1px rgba(192,154,46,.07);transition:transform .3s,box-shadow .3s}
+.blc:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(12,26,16,.1)}
+.bli{width:100%;height:210px;object-fit:cover;display:block;transition:transform .4s}
+.blc:hover .bli{transform:scale(1.03)}
+.blb{padding:24px}
+.blt{font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--sf);margin-bottom:10px}
+.blti{font-family:"Cormorant Garamond",Georgia,serif;font-size:22px;font-weight:600;color:var(--ink);line-height:1.3;margin-bottom:10px}
+.blex{font-size:13.5px;font-weight:300;color:var(--ink3);line-height:1.65}
+.blm{font-size:11.5px;color:var(--ink4);margin-top:14px;display:flex;justify-content:space-between;align-items:center}
+.blr{color:var(--jade);font-weight:600;font-size:12px;text-decoration:none;letter-spacing:.04em;display:inline-flex;align-items:center;gap:5px;transition:gap .2s}
+.blr:hover{gap:9px}
+
+/* CONTACT */
+.cog{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start}
+.cits{display:flex;flex-direction:column;gap:20px}
+.cit{display:flex;gap:18px;align-items:flex-start}
+.cico{width:44px;height:44px;border-radius:12px;background:var(--sfl);border:1px solid rgba(232,117,26,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px}
+.cid label{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink4);display:block;margin-bottom:4px}
+.cid a,.cid p{font-size:15px;font-weight:400;color:var(--ink);text-decoration:none;transition:color .2s}
+.cid a:hover{color:var(--sf)}
+.cso{display:flex;gap:10px;margin-top:32px}
+.csc{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(192,154,46,.2);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink3);text-decoration:none;transition:all .2s;font-weight:700}
+.csc:hover{background:var(--jade);border-color:var(--jade);color:var(--wh)}
+
+/* FORM */
+.fmc{background:var(--wh);border-radius:20px;padding:44px;box-shadow:0 4px 40px rgba(12,26,16,.08),0 0 0 1px rgba(192,154,46,.08)}
+.fmc h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.fsb{font-size:14px;font-weight:300;color:var(--ink3);margin-bottom:32px}
+.frw{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.fg{display:flex;flex-direction:column;gap:7px;margin-bottom:16px}
+.fg label{font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.04em}
+.fg input,.fg textarea,.fg select{font-family:system-ui,sans-serif;font-size:14.5px;font-weight:400;color:var(--ink);background:var(--cr);border:1.5px solid rgba(192,154,46,.18);border-radius:10px;padding:12px 16px;outline:none;transition:border-color .2s,box-shadow .2s;-webkit-appearance:none}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--sf);box-shadow:0 0 0 3px rgba(232,117,26,.1);background:var(--wh)}
+.fg textarea{resize:vertical;min-height:120px}
+.bsub{font-size:14px;font-weight:700;background:var(--sf);color:var(--wh);width:100%;padding:14px;border-radius:10px;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(232,117,26,.4);transition:background .2s,transform .15s,box-shadow .2s;letter-spacing:-.01em;margin-top:8px}
+.bsub:hover{background:var(--sfm);transform:translateY(-1px);box-shadow:0 8px 28px rgba(232,117,26,.5)}
+
+/* DONATE */
+.dog{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+.dic{display:flex;flex-direction:column;gap:14px;margin-top:32px}
+.di2{display:flex;gap:16px;align-items:flex-start;padding:16px 18px;background:var(--sfl);border-radius:12px;border-left:3px solid var(--gold)}
+.dic2{font-size:22px;flex-shrink:0}
+.dit label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sf);display:block;margin-bottom:3px}
+.dit p{font-size:13.5px;font-weight:400;color:var(--ink2);line-height:1.5}
+.amg{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.amb{padding:12px 8px;border-radius:10px;border:1.5px solid rgba(192,154,46,.2);background:var(--cr);font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;transition:all .2s;text-align:center}
+.amb:hover,.amb.sel{background:var(--sf);border-color:var(--sf);color:var(--wh)}
+
+/* LOGIN */
+.lgp{min-height:100vh;background:var(--cr);display:flex;align-items:center;justify-content:center;padding:120px 24px 60px}
+.lgw{display:grid;grid-template-columns:1fr 1fr;max-width:960px;width:100%;background:var(--wh);border-radius:24px;overflow:hidden;box-shadow:0 20px 80px rgba(12,26,16,.14)}
+.lgp2{background:var(--dk);padding:60px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.lgp2::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 30% 70%,rgba(91,154,135,.2) 0%,transparent 65%)}
+.lgp2 h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:42px;font-weight:600;color:var(--wh);line-height:1.1;margin-bottom:14px;position:relative}
+.lgp2 h2 em{font-style:italic;color:var(--goldl)}
+.lgp2 p{font-size:14px;font-weight:300;color:rgba(228,197,104,.5);line-height:1.7;position:relative}
+.lgpb{position:relative;font-family:"Cormorant Garamond",Georgia,serif;font-size:26px;font-style:italic;color:rgba(228,197,104,.15);line-height:1.3}
+.lgfp{padding:60px}
+.lgfp h3{font-family:"Cormorant Garamond",Georgia,serif;font-size:32px;font-weight:600;color:var(--ink);margin-bottom:6px}
+.lgtbs{display:flex;gap:4px;background:var(--cr);border-radius:10px;padding:4px;margin-bottom:28px}
+.lgtb{flex:1;text-align:center;padding:9px;border-radius:7px;font-size:13px;font-weight:600;color:var(--ink3);cursor:pointer;transition:all .2s;border:none;background:transparent}
+.lgtb.act{background:var(--wh);color:var(--ink);box-shadow:0 2px 8px rgba(12,26,16,.08)}
+.lgdv{text-align:center;position:relative;margin:20px 0}
+.lgdv::before{content:'';position:absolute;top:50%;left:0;right:0;height:1px;background:rgba(192,154,46,.12)}
+.lgdv span{background:var(--wh);position:relative;padding:0 12px;font-size:12px;font-weight:500;color:var(--ink4)}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.rv.vis{opacity:1;transform:none}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.40s}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .vg,.rg,.aig,.dog,.cog{grid-template-columns:1fr}
+  .og{grid-template-columns:repeat(3,1fr)}
+  .ssi{grid-template-columns:repeat(2,1fr)}
+  .gpm{columns:2}
+  .pgr{grid-template-columns:repeat(2,1fr)}
+  .blg,.esg,.ngd{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .sc,.apk,.ast,.pjn{padding:60px 20px}.ctab{padding:60px 20px}
+  #nav{padding:0 20px}
+  .nc{display:none}
+  .bsl{display:none}
+  .og,.pgd,.ngd,.blg,.esg,.pgr{grid-template-columns:1fr}
+  .gpm{columns:1}
+  .frw{grid-template-columns:1fr}
+  .lgw{grid-template-columns:1fr}
+  .lgp2{display:none}
+  .ftg{grid-template-columns:1fr 1fr}
+  .asg{grid-template-columns:1fr}
+  .ft{padding:60px 20px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="nav" class="dh">
+  <a class="nlogo" onclick="go('home')">Gharwapsi<span>Sanatan Gharwapsi Foundation</span></a>
+  <div class="nc">
+    <a class="nl al" onclick="go('home')">Home</a>
+    <a class="nl" onclick="go('events')">Events</a>
+    <div class="nm" id="moreMenu">
+      <span class="nmb" id="moreBtn">More <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div class="nd">
+        <a onclick="goMenu('about')">About</a>
+        <a onclick="goMenu('partners')">Partners</a>
+        <a onclick="goMenu('gallery')">Gallery</a>
+        <a onclick="goMenu('blogs')">Blogs</a>
+        <a onclick="goMenu('contact')">Contact</a>
+      </div>
+    </div>
+  </div>
+  <div class="nr">
+    <button class="bsl" onclick="go('login')">Sign In</button>
+    <button class="bdn" onclick="go('donate')">Donate Now</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="ph">
+    <div class="phb" style="background-image:url('https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-5.jpeg')"></div>
+    <div class="pho"></div>
+    <div class="phc">
+      <div class="hk">Sanatan Gharwapsi Foundation</div>
+      <h1 class="hh">Ghar-Wapsi:<br/><em>Return Home.</em></h1>
+      <p class="hl">A civilizational homecoming — reconnecting 100 crore Indians to the heritage, wisdom and identity that defines us.</p>
+      <div class="hctas">
+        <a class="bpp" onclick="go('about')">Our Mission</a>
+        <a class="bpg" onclick="go('donate')">Donate &amp; Support</a>
+      </div>
+    </div>
+    <div class="shi"><span>Scroll</span><div class="shl"></div></div>
+  </div>
+
+  <div class="sst"><div class="ssi">
+    <div class="sc2"><span class="sn" data-t="100">0</span><div class="sl2">Crore — Our Vision</div></div>
+    <div class="sc2"><span class="sn" data-t="700">0</span><div class="sl2">Districts of India</div></div>
+    <div class="sc2"><span class="sn" data-t="25">0</span><div class="sl2">Trustee Organisations</div></div>
+    <div class="sc2"><span class="sn" data-t="1">0</span><div class="sl2">Lawyer Per District Goal</div></div>
+  </div></div>
+
+  <section class="sc" style="background:var(--cr)">
+    <div class="con">
+      <div class="vg">
+        <div class="vi rv">
+          <img class="vim" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-4.jpeg" alt=""/>
+          <img class="via" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-7.jpeg" alt=""/>
+          <div class="vib">100<small>Our Goal</small></div>
+        </div>
+        <div>
+          <div class="kk rv">The Vision</div>
+          <h2 class="h2 rv d1">A National <em>Homecoming</em></h2>
+          <p class="bt rv d2">Our vision is to inspire a national homecoming — <b>a Ghar-Wapsi of 100 crore people</b> — anchoring every Indian in the strength of their heritage and the clarity of their civilizational identity.</p>
+          <span class="jade-sep rv d3"></span>
+          <p class="bt rv d3">This journey is not about geography, but consciousness — reviving pride, reconnecting with timeless wisdom, and restoring cultural continuity.</p>
+          <a class="bpp rv d4" style="margin-top:28px;display:inline-block" onclick="go('about')">Learn More</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="odk sc">
+    <div class="con">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:52px">
+        <div><div class="kk inv rv">Objectives</div><h2 class="h2 li rv d1">Foundation <em>Objectives</em></h2></div>
+      </div>
+      <div class="og">
+        <div class="oc rv d1"><div class="on">01</div><p class="op">Campaign for <b>Gharwapsi</b> among Sant Samaaj and Hindu Jaati-based Organisations across all <b>700 districts</b>.</p></div>
+        <div class="oc rv d2"><div class="on">02</div><p class="op">Enroll at least one organisation per district as a <b>Gharwapsi Resource Centre (GRC)</b>.</p></div>
+        <div class="oc rv d3"><div class="on">03</div><p class="op">Enroll at least one <b>committed Lawyer</b> per district for formal GW legal documentation.</p></div>
+        <div class="oc rv d4"><div class="on">04</div><p class="op"><b>Capacity Building</b> for all GRCs and enrolled Lawyers across India.</p></div>
+        <div class="oc rv d5"><div class="on">05</div><p class="op">Serve as the <b>central coordination body</b> for all GRCs and Lawyers.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="gsw"><div class="gt">
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-1.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-2.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-3.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-4.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-5.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-6.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-7.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-1.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-2.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-3.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-4.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-5.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-6.jpeg" alt=""/>
+    <img class="gi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-7.jpeg" alt=""/>
+  </div></div>
+
+  <section class="sc" style="background:var(--cr2)">
+    <div class="con">
+      <div class="rg">
+        <div class="riw rv"><img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-6.jpeg" alt=""/></div>
+        <div class="rv d2">
+          <div class="kk">Get Involved</div>
+          <h2 class="h2">Role of a <em>Member-Trustee</em></h2>
+          <p class="bt">Each Member-Trustee plays a foundational role in achieving SGF's mission across India's 700 districts.</p>
+          <div class="rit">
+            <div class="ri"><div class="rd"></div><p><b>Minimum Contribution:</b> A commitment of Rs. 1L to the Sanatana Gharwapsi Foundation.</p></div>
+            <div class="ri"><div class="rd"></div><p><b>GRC Network:</b> Help enroll Sant Samaj and Hindu-Jaati organisations as Resource Centres in all districts.</p></div>
+            <div class="ri"><div class="rd"></div><p><b>Legal Network:</b> Onboard registered Lawyers in each district for formal GW legal documentation.</p></div>
+          </div>
+          <div class="rn">Our 2025 goal: <b>25 Trustee-Member Organisations</b>, each taking State-level GRC targets.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ctab"><h2>Be Part of the Movement</h2><p>Your support directly funds Resource Centres, legal capacity, and cultural reconnection across India.</p><a class="bwh" onclick="go('donate')">Donate Now — Support the Mission</a></div>
+
+  <section class="nbg sc">
+    <div class="con">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between">
+        <div><div class="kk inv rv">News &amp; Articles</div><h2 class="h2 li rv d1">Latest <em>Updates</em></h2></div>
+        <a onclick="go('blogs')" style="color:rgba(228,197,104,.4);font-size:13px;font-weight:500;cursor:pointer;text-decoration:none;padding-bottom:4px">View All →</a>
+      </div>
+      <div class="ngd">
+        <div class="nc2 rv d1"><img class="nci" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-3.jpeg" alt=""/><div class="ncb"><div class="ntag">Gharwapsi</div><div class="ntt">The Journey of Civilizational Reconnection</div><div class="nex">How thousands of Indians are rediscovering their roots through SGF's district-level networks.</div><div class="nme">December 4, 2025</div><a class="nlk" onclick="go('blogs')">Read More →</a></div></div>
+        <div class="nc2 rv d2"><img class="nci" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-2.jpeg" alt=""/><div class="ncb"><div class="ntag">Foundation</div><div class="ntt">Building a Network Across 700 Districts</div><div class="nex">SGF's systematic approach to enrolling Resource Centres and legal support nationwide.</div><div class="nme">December 4, 2025</div><a class="nlk" onclick="go('blogs')">Read More →</a></div></div>
+        <div class="nc2 rv d3"><img class="nci" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-1.jpeg" alt=""/><div class="ncb"><div class="ntag">Culture</div><div class="ntt">Heritage, Identity &amp; Inner Strength</div><div class="nex">A homecoming that restores clarity, confidence, and cultural belonging for every Indian.</div><div class="nme">December 4, 2025</div><a class="nlk" onclick="go('blogs')">Read More →</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ft">
+    <div class="ftg">
+      <div><div class="nlogo" style="pointer-events:none">Gharwapsi<span>Sanatan Gharwapsi Foundation</span></div><p>A journey back to our roots — where heritage, identity, and inner strength meet. A homecoming that restores clarity, confidence, and belonging.</p><div class="fso"><a class="fs" href="#">f</a><a class="fs" href="#">in</a><a class="fs" href="https://x.com/gharwapsifoun?s=11" target="_blank">X</a><a class="fs" href="#">▶</a></div></div>
+      <div class="fc"><h5>Navigate</h5><ul><li><a onclick="go('home')">Home</a></li><li><a onclick="go('events')">Events</a></li><li><a onclick="go('about')">About</a></li><li><a onclick="go('partners')">Partners</a></li><li><a onclick="go('gallery')">Gallery</a></li><li><a onclick="go('blogs')">Blogs</a></li></ul></div>
+      <div class="fc"><h5>Contact</h5><ul><li><a href="tel:+919319009082">+91 93190 09082</a></li><li><a href="mailto:Sanatan.gharwapsifoundation@sarayutrust.org" style="font-size:12px;word-break:break-all">Sanatan.gharwapsifoundation@sarayutrust.org</a></li><li><span>Flat 287, Gate 1, CA Apartment, Pashchim Vihar</span></li></ul></div>
+      <div class="fc"><h5>Foundation</h5><ul><li><a onclick="go('about')">Foundation Objective</a></li><li><a onclick="go('about')">Work of Trustee</a></li><li><a onclick="go('contact')">Resource Centre</a></li><li><a onclick="go('donate')">Donate Now</a></li><li><a onclick="go('login')">Sign In</a></li></ul></div>
+    </div>
+    <div class="ftb"><p>© 2025 Sanatan Gharwapsi Foundation. All rights reserved.</p><span>॥ जय श्री राम ॥</span></div>
+  </footer>
+</div>
+
+<!-- EVENTS -->
+<div id="page-events" class="page">
+  <div class="ph"><div class="phb" style="background-image:url('https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-2.jpeg')"></div><div class="pho"></div><div class="phc"><div class="hk">SGF</div><h1 class="hh"><em>Events</em></h1><p class="hl">Gatherings and programs that strengthen our civilizational bonds.</p></div><div class="shi"><span>Scroll</span><div class="shl"></div></div></div>
+  <section class="sc" style="background:var(--cr)">
+    <div class="con">
+      <div class="kk rv">Upcoming</div><h2 class="h2 rv d1">Upcoming <em>Events</em></h2>
+      <div class="esg"><div class="emp">No upcoming events scheduled — check back soon.</div></div>
+      <div style="margin-top:72px">
+        <div class="kk rv">Archive</div><h2 class="h2 rv d1">Past <em>Events</em></h2>
+        <div class="esg">
+          <div class="evc rv d1"><img class="evi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-2.jpeg" alt=""/><div class="evb"><div class="evd">December 31, 2025</div><div class="evt">December 31 Gharwapsi Event</div><div class="evx">A powerful gathering marking the year's close with renewed commitment to civilizational identity.</div><a class="evl" href="https://axpedite.com/demo/gharwapsi/event/4/" target="_blank">Read More →</a></div></div>
+          <div class="evc rv d2"><img class="evi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/help.webp" alt=""/><div class="evb"><div class="evd">December 27, 2025</div><div class="evt">December 27 Gharwapsi Event</div><div class="evx">Community leaders and Sant Samaj members convened to advance the GRC enrollment drive.</div><a class="evl" href="https://axpedite.com/demo/gharwapsi/event/3/" target="_blank">Read More →</a></div></div>
+          <div class="evc rv d3"><img class="evi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi.jpg" alt=""/><div class="evb"><div class="evd">December 26, 2025</div><div class="evt">December 26 Gharwapsi Event</div><div class="evx">A landmark event bringing together trustees, lawyers, and community representatives.</div><a class="evl" href="https://axpedite.com/demo/gharwapsi/event/1/" target="_blank">Read More →</a></div></div>
+          <div class="evc rv d1"><img class="evi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-1.jpeg" alt=""/><div class="evb"><div class="evd">December 4, 2025</div><div class="evt">December 4 Gharwapsi Event</div><div class="evx">An inaugural gathering that laid the foundation for our pan-India outreach.</div><a class="evl" href="https://axpedite.com/demo/gharwapsi/event/5/" target="_blank">Read More →</a></div></div>
+          <div class="evc rv d2"><img class="evi" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/home-banner-01.jpg" alt=""/><div class="evb"><div class="evd">December 1, 2025</div><div class="evt">December 1 Gharwapsi Event</div><div class="evx">The foundation's first public event — a historic moment of awakening and commitment.</div><a class="evl" href="https://axpedite.com/demo/gharwapsi/event/2/" target="_blank">Read More →</a></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="ctab"><h2>Attend the Next Event</h2><p>Stay connected and be the first to know about upcoming Gharwapsi gatherings.</p><a class="bwh" onclick="go('contact')">Get In Touch</a></div>
+</div>
+
+<!-- ABOUT -->
+<div id="page-about" class="page">
+  <div class="ph"><div class="phb" style="background-image:url('https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-1.jpeg')"></div><div class="pho"></div><div class="phc"><div class="hk">Who We Are</div><h1 class="hh"><em>About</em> Us</h1><p class="hl">Ghar-Wapsi is more than a movement — it is a quiet, powerful return to our civilizational roots.</p><div class="hctas"><a class="bpp" onclick="go('donate')">Support the Mission</a><a class="bpg" onclick="go('contact')">Get In Touch</a></div></div><div class="shi"><span>Scroll</span><div class="shl"></div></div></div>
+  <section class="sc" style="background:var(--cr)">
+    <div class="con">
+      <div class="aig">
+        <div class="rv">
+          <div class="kk">Our Story</div>
+          <h2 class="h2">A Return to <em>Civilizational Roots</em></h2>
+          <p class="bt" style="margin-bottom:16px"><b>Ghar-Wapsi</b> is more than a movement — it is a quiet, powerful return to our civilizational roots. We offer a space where individuals can pause, reflect, and reconnect with the wisdom that has sustained Bharat for thousands of years.</p>
+          <span class="jade-sep"></span>
+          <p class="bt" style="margin-bottom:16px">Heritage is not merely memory — it is <b>strength</b>. Identity is not just inherited — it is <b>cultivated</b>. Culture is not about the past — it is about <b>grounding the future</b>.</p>
+          <p class="bt">At Ghar-Wapsi, we bring together knowledge keepers, researchers, artists, teachers, youth, families, and communities who wish to rediscover the values that shape inner clarity and collective purpose.</p>
+          <a class="bpp" style="margin-top:28px;display:inline-block" onclick="go('donate')">Support Us</a>
+        </div>
+        <div class="aim rv d2">
+          <img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-1.jpeg" alt=""/>
+          <img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-6.jpeg" alt=""/>
+          <img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-7.jpeg" alt=""/>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="apk">
+    <div class="con">
+      <div class="kk inv rv">What We Stand For</div><h2 class="h2 li rv d1">Our Three <em>Pillars</em></h2>
+      <div class="pgd">
+        <div class="pc rv d1"><div class="pi">🌿</div><div class="pt">Roots</div><div class="pd">The stories, traditions, and timeless wisdom that anchor identity and give meaning to our communities.</div></div>
+        <div class="pc rv d2"><div class="pi">🔥</div><div class="pt">Inner Strength</div><div class="pd">Clarity of mind, confidence, and grounded living — the strength that flows from knowing who we truly are.</div></div>
+        <div class="pc rv d3"><div class="pi">🕉️</div><div class="pt">Community</div><div class="pd">A shared cultural consciousness and sense of belonging — united by the civilizational essence of Bharat.</div></div>
+      </div>
+      <div style="margin-top:72px">
+        <div class="kk inv rv">Objectives</div><h2 class="h2 li rv d1">Foundation <em>Objectives</em></h2>
+        <div class="og" style="margin-top:36px">
+          <div class="oc rv d1"><div class="on">01</div><p class="op">Campaign for <b>Gharwapsi</b> among Sant Samaaj and Hindu Jaati-based Organisations across all <b>700 districts</b>.</p></div>
+          <div class="oc rv d2"><div class="on">02</div><p class="op">Enroll at least one organisation per district as a <b>Gharwapsi Resource Centre (GRC)</b>.</p></div>
+          <div class="oc rv d3"><div class="on">03</div><p class="op">Enroll at least one <b>Lawyer</b> per district committed to GW legal documentation.</p></div>
+          <div class="oc rv d4"><div class="on">04</div><p class="op"><b>Capacity Building</b> for GRCs and Lawyers across India.</p></div>
+          <div class="oc rv d5"><div class="on">05</div><p class="op">Serve as the <b>central coordination body</b> for all GRCs and Lawyers.</p></div>
+        </div>
+      </div>
+      <div style="margin-top:72px">
+        <div class="kk inv rv">Trustee Role</div><h2 class="h2 li rv d1">Role of a <em>Member-Trustee</em></h2>
+        <div class="rit" style="margin-top:36px">
+          <div class="ri" style="background:rgba(228,197,104,.05);border-color:rgba(228,197,104,.08)"><div class="rd"></div><p style="color:rgba(228,197,104,.65)"><b style="color:var(--wh)">Contribution:</b> Rs. 1L minimum commitment to the Sanatana Gharwapsi Foundation.</p></div>
+          <div class="ri" style="background:rgba(228,197,104,.05);border-color:rgba(228,197,104,.08)"><div class="rd"></div><p style="color:rgba(228,197,104,.65)"><b style="color:var(--wh)">GRC Network:</b> Reach Sant Samaj and Hindu-Jaati organisations to enroll them as GRCs in all 700 districts.</p></div>
+          <div class="ri" style="background:rgba(228,197,104,.05);border-color:rgba(228,197,104,.08)"><div class="rd"></div><p style="color:rgba(228,197,104,.65)"><b style="color:var(--wh)">Legal Network:</b> Onboard Lawyers in each district for the full GW legal documentation process.</p></div>
+        </div>
+        <div class="rn" style="margin-top:24px;background:rgba(91,154,135,.1);color:rgba(228,197,104,.75)">Our 2025 goal: <b style="color:var(--goldl)">25 Trustee-Member Organisations</b>, each taking State/UT-level GRC targets.</div>
+      </div>
+    </div>
+  </section>
+  <section class="ast">
+    <div class="con">
+      <div class="kk rv">Impact So Far</div><h2 class="h2 rv d1">Growing <em>Every Day</em></h2>
+      <div class="asg">
+        <div class="as rv d1"><div class="asn">1+</div><div class="asl">People Reached</div></div>
+        <div class="as rv d2"><div class="asn">1+</div><div class="asl">Workshops Conducted</div></div>
+        <div class="as rv d3"><div class="asn">1+</div><div class="asl">States Covered</div></div>
+      </div>
+    </div>
+  </section>
+  <div class="ctab"><h2>Join the Ghar-Wapsi Mission</h2><p>Become a Trustee-Member and help anchor India's civilizational homecoming.</p><a class="bwh" onclick="go('donate')">Donate &amp; Partner With Us</a></div>
+</div>
+
+<!-- PARTNERS -->
+<div id="page-partners" class="page">
+  <div class="ph"><div class="phb" style="background-image:url('https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-3.jpeg')"></div><div class="pho"></div><div class="phc"><div class="hk">Our Network</div><h1 class="hh">Our <em>Partners</em></h1><p class="hl">Organisations united in the mission of civilizational reconnection across Bharat.</p></div><div class="shi"><span>Scroll</span><div class="shl"></div></div></div>
+  <section class="sc" style="background:var(--cr)">
+    <div class="con">
+      <div class="kk rv">Trustee Members</div><h2 class="h2 rv d1">Our <em>Network</em></h2>
+      <p class="bt rv d2" style="max-width:640px;margin-bottom:0">Building a network of 25 Trustee-Member organisations across India — each committed to the Ghar-Wapsi mission.</p>
+      <div class="pgr">
+        <div class="pca rv d1"><div class="plo">स</div><div class="pna">Sarayu Trust</div><div class="pty">Founding Partner</div></div>
+        <div class="pca rv d2"><div class="plo">ह</div><div class="pna">Hindu Jagriti Samiti</div><div class="pty">Community Partner</div></div>
+        <div class="pca rv d3"><div class="plo">व</div><div class="pna">Vishwa Hindu Parishad</div><div class="pty">Outreach Partner</div></div>
+        <div class="pca rv d4"><div class="plo">ध</div><div class="pna">Dharma Raksha Forum</div><div class="pty">Legal Partner</div></div>
+        <div class="pca rv d1"><div class="plo">आ</div><div class="pna">Arya Samaj Mandal</div><div class="pty">Cultural Partner</div></div>
+        <div class="pca rv d2"><div class="plo">ग</div><div class="pna">Gau Seva Sansthan</div><div class="pty">Social Partner</div></div>
+        <div class="pca rv d3"><div class="plo">श</div><div class="pna">Shankar Math Trust</div><div class="pty">Sant Samaj Partner</div></div>
+        <div class="pca rv d4" style="border-style:dashed;border-color:rgba(91,154,135,.3);background:rgba(91,154,135,.05)"><div class="plo" style="background:rgba(91,154,135,.12);color:var(--jade)">+</div><div class="pna" style="color:var(--jade)">Become a Partner</div><div class="pty">Your Organisation</div></div>
+      </div>
+    </div>
+  </section>
+  <section class="pjn">
+    <div class="con"><div class="jbx">
+      <div class="kk inv rv" style="justify-content:center">Become a Trustee</div>
+      <h2 class="h2 li rv d1" style="text-align:center">Partner <em>With Us</em></h2>
+      <p class="bt rv d2" style="text-align:center;color:rgba(228,197,104,.5);margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto">Join 25 Trustee-Member organisations in building India's most impactful civilizational reconnection network.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="bpp" onclick="go('contact')">Contact Us</a><a class="bpg" onclick="go('donate')">Donate Now</a></div>
+    </div></div>
+  </section>
+</div>
+
+<!-- GALLERY -->
+<div id="page-gallery" class="page">
+  <div class="ph"><div class="phb" style="background-image:url('https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-6.jpeg')"></div><div class="pho"></div><div class="phc"><div class="hk">Visual Journal</div><h1 class="hh">Our <em>Gallery</em></h1><p class="hl">Moments of awakening, connection and heritage preserved in time.</p></div><div class="shi"><span>Scroll</span><div class="shl"></div></div></div>
+  <section class="sc" style="background:var(--cr)">
+    <div class="con">
+      <div class="kk rv">Photography</div><h2 class="h2 rv d1">Moments in <em>Time</em></h2>
+      <div class="gpm">
+        <div class="gait rv"><img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-1.jpeg" alt=""/><div class="gaov"><span>↗</span></div></div>
+        <div class="gait rv d1"><img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-4.jpeg" alt=""/><div class="gaov"><span>↗</span></div></div>
+        <div class="gait rv d2"><img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-7.jpeg" alt=""/><div class="gaov"><span>↗</span></div></div>
+        <div class="gait rv d1"><img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-2.jpeg" alt=""/><div class="gaov"><span>↗</span></div></div>
+        <div class="gait rv d2"><img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-5.jpeg" alt=""/><div class="gaov"><span>↗</span></div></div>
+        <div class="gait rv d3"><img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-3.jpeg" alt=""/><div class="gaov"><span>↗</span></div></div>
+        <div class="gait rv d2"><img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-6.jpeg" alt=""/><div class="gaov"><span>↗</span></div></div>
+        <div class="gait rv d3"><img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-1.jpeg" alt=""/><div class="gaov"><span>↗</span></div></div>
+        <div class="gait rv d1"><img src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-3.jpeg" alt=""/><div class="gaov"><span>↗</span></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- BLOGS -->
+<div id="page-blogs" class="page">
+  <div class="ph"><div class="phb" style="background-image:url('https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-7.jpeg')"></div><div class="pho"></div><div class="phc"><div class="hk">Stories &amp; Insights</div><h1 class="hh">Our <em>Blog</em></h1><p class="hl">News, reflections and insights from the Ghar-Wapsi mission across Bharat.</p></div><div class="shi"><span>Scroll</span><div class="shl"></div></div></div>
+  <section class="sc" style="background:var(--cr)">
+    <div class="con">
+      <div class="kk rv">Latest Articles</div><h2 class="h2 rv d1">News &amp; <em>Reflections</em></h2>
+      <div class="blg">
+        <div class="blc rv d1"><img class="bli" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-3.jpeg" alt=""/><div class="blb"><div class="blt">Gharwapsi</div><div class="blti">The Journey of Civilizational Reconnection</div><div class="blex">How thousands of Indians are rediscovering their roots through SGF's district-level networks and community programs.</div><div class="blm"><span>December 4, 2025</span><a class="blr" href="https://axpedite.com/demo/gharwapsi/lorem-ipsum-3/" target="_blank">Read →</a></div></div></div>
+        <div class="blc rv d2"><img class="bli" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-2.jpeg" alt=""/><div class="blb"><div class="blt">Foundation</div><div class="blti">Building a Network Across 700 Districts</div><div class="blex">SGF's systematic approach to enrolling Resource Centres and legal support across every district in India.</div><div class="blm"><span>December 4, 2025</span><a class="blr" href="https://axpedite.com/demo/gharwapsi/lorem-ipsum-2/" target="_blank">Read →</a></div></div></div>
+        <div class="blc rv d3"><img class="bli" src="https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-1.jpeg" alt=""/><div class="blb"><div class="blt">Culture</div><div class="blti">Heritage, Identity &amp; Inner Strength</div><div class="blex">A homecoming that restores clarity, confidence, and a sense of belonging for every Indian reconnecting with culture.</div><div class="blm"><span>December 4, 2025</span><a class="blr" href="https://axpedite.com/demo/gharwapsi/lorem-ipsum-1/" target="_blank">Read →</a></div></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div id="page-contact" class="page">
+  <div class="ph"><div class="phb" style="background-image:url('https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-5.jpeg')"></div><div class="pho"></div><div class="phc"><div class="hk">Reach Out</div><h1 class="hh">Get In <em>Touch</em></h1><p class="hl">Have questions about Ghar-Wapsi, partnerships, or joining our network? We'd love to hear from you.</p></div><div class="shi"><span>Scroll</span><div class="shl"></div></div></div>
+  <section class="sc" style="background:var(--cr)">
+    <div class="con">
+      <div class="cog">
+        <div>
+          <div class="kk rv">Contact Details</div>
+          <h2 class="h2 rv d1" style="margin-bottom:16px">We're <em>here</em> for you.</h2>
+          <p class="bt rv d2">Reach out for partnership enquiries, event info, or to become a Trustee-Member of the Sanatan Gharwapsi Foundation.</p>
+          <div class="cits" style="margin-top:36px">
+            <div class="cit rv d1"><div class="cico">📞</div><div class="cid"><label>Phone</label><a href="tel:+919319009082">+91 93190 09082</a></div></div>
+            <div class="cit rv d2"><div class="cico">✉️</div><div class="cid"><label>Email</label><a href="mailto:Sanatan.gharwapsifoundation@sarayutrust.org" style="font-size:14px;word-break:break-all">Sanatan.gharwapsifoundation@sarayutrust.org</a></div></div>
+            <div class="cit rv d3"><div class="cico">📍</div><div class="cid"><label>Address</label><p>Flat no. 287, Gate No-1, CA Apartment, Pashchim Vihar, New Delhi</p></div></div>
+          </div>
+          <div class="cso"><a class="csc" href="#">f</a><a class="csc" href="#">in</a><a class="csc" href="https://x.com/gharwapsifoun?s=11" target="_blank">X</a><a class="csc" href="#">▶</a></div>
+        </div>
+        <div class="fmc rv d2">
+          <h3>Send a Message</h3><p class="fsb">We typically respond within 24 hours.</p>
+          <div class="frw"><div class="fg"><label>First Name</label><input type="text" placeholder="Ramesh"/></div><div class="fg"><label>Last Name</label><input type="text" placeholder="Sharma"/></div></div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="you@example.com"/></div>
+          <div class="fg"><label>Phone Number</label><input type="tel" placeholder="+91 98765 43210"/></div>
+          <div class="fg"><label>Subject</label><select><option>General Enquiry</option><option>Trustee Membership</option><option>Partnership</option><option>Events</option><option>Donate</option><option>Other</option></select></div>
+          <div class="fg"><label>Message</label><textarea placeholder="Tell us how we can help…"></textarea></div>
+          <button class="bsub" onclick="alert('Message sent! We will respond within 24 hours.')">Send Message</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DONATE -->
+<div id="page-donate" class="page">
+  <div class="ph"><div class="phb" style="background-image:url('https://axpedite.com/demo/gharwapsi/wp-content/uploads/2025/12/gharwapsi-4.jpeg')"></div><div class="pho"></div><div class="phc"><div class="hk">Make a Difference</div><h1 class="hh">Donate <em>Today</em></h1><p class="hl">Every contribution anchors one more Indian to the strength of their heritage and civilizational identity.</p></div><div class="shi"><span>Scroll</span><div class="shl"></div></div></div>
+  <section class="sc" style="background:var(--cr)">
+    <div class="con">
+      <div class="dog">
+        <div>
+          <div class="kk rv">Your Impact</div>
+          <h2 class="h2 rv d1">Fund the <em>Homecoming</em></h2>
+          <p class="bt rv d2">Your generous donation directly enables SGF to expand its network of Resource Centres, support legal documentation, and strengthen India's civilizational fabric.</p>
+          <div class="dic rv d3">
+            <div class="di2"><div class="dic2">🏛️</div><div class="dit"><label>₹1,000</label><p>Supports one GRC registration in a district</p></div></div>
+            <div class="di2"><div class="dic2">⚖️</div><div class="dit"><label>₹5,000</label><p>Funds legal documentation for one returning family</p></div></div>
+            <div class="di2"><div class="dic2">📚</div><div class="dit"><label>₹10,000</label><p>Sponsors a capacity-building workshop for lawyers</p></div></div>
+            <div class="di2"><div class="dic2">🇮🇳</div><div class="dit"><label>₹1,00,000</label><p>Establishes a complete Gharwapsi Resource Centre</p></div></div>
+          </div>
+        </div>
+        <div class="fmc rv d2">
+          <h3>Make a Donation</h3><p class="fsb">Secure donation — 80G tax exemption available.</p>
+          <div style="margin-bottom:16px"><label style="font-size:12px;font-weight:600;color:var(--ink2);letter-spacing:.04em;display:block;margin-bottom:10px">Select Amount</label>
+          <div class="amg">
+            <div class="amb" onclick="selAmt(this,'1000')">₹1,000</div>
+            <div class="amb" onclick="selAmt(this,'5000')">₹5,000</div>
+            <div class="amb" onclick="selAmt(this,'10000')">₹10,000</div>
+            <div class="amb" onclick="selAmt(this,'25000')">₹25,000</div>
+            <div class="amb" onclick="selAmt(this,'100000')">₹1 Lakh</div>
+            <div class="amb" onclick="selAmt(this,'custom')">Custom</div>
+          </div></div>
+          <div class="fg" id="cag" style="display:none"><label>Enter Amount (₹)</label><input type="number" placeholder="Enter amount"/></div>
+          <div class="frw"><div class="fg"><label>Full Name</label><input type="text" placeholder="Your name"/></div><div class="fg"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"/></div></div>
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="you@example.com"/></div>
+          <div class="fg"><label>PAN Number (for 80G receipt)</label><input type="text" placeholder="ABCDE1234F"/></div>
+          <div class="fg"><label>Message (Optional)</label><textarea style="min-height:80px" placeholder="Share your motivation…"></textarea></div>
+          <button class="bsub" onclick="alert('Thank you for your generous support! We will contact you shortly.')">Donate Securely →</button>
+          <p style="text-align:center;font-size:11.5px;color:var(--ink4);margin-top:14px">🔒 Secure payment · 80G tax exemption available</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LOGIN -->
+<div id="page-login" class="page">
+  <div class="lgp">
+    <div class="lgw">
+      <div class="lgp2">
+        <div>
+          <div class="kk inv" style="margin-bottom:18px">Member Portal</div>
+          <h2>Welcome <em>Back</em></h2>
+          <p style="margin-top:12px">Access the Sanatan Gharwapsi Foundation member portal — for trustees, resource centres, and enrolled lawyers.</p>
+        </div>
+        <div class="lgpb">"घर-वापसी एक यात्रा है,<br/>जड़ों की ओर।"</div>
+      </div>
+      <div class="lgfp">
+        <h3>Sign In</h3><p class="fsb" style="margin-bottom:24px">Access your SGF account</p>
+        <div class="lgtbs">
+          <button class="lgtb act" onclick="lgTab(this,'si')">Sign In</button>
+          <button class="lgtb" onclick="lgTab(this,'rg')">Register</button>
+        </div>
+        <div id="si">
+          <div class="fg"><label>Email Address</label><input type="email" placeholder="you@example.com"/></div>
+          <div class="fg"><label>Password</label><input type="password" placeholder="Enter password"/></div>
+          <button class="bsub">Sign In</button>
+          <div class="lgdv"><span>or</span></div>
+          <p style="text-align:center;font-size:13px;color:var(--ink3)">No account? <a onclick="document.querySelectorAll('.lgtb')[1].click()" style="color:var(--sf);cursor:pointer;font-weight:600">Register here</a></p>
+        </div>
+        <div id="rg" style="display:none">
+          <div class="frw"><div class="fg"><label>First Name</label><input type="text" placeholder="Ramesh"/></div><div class="fg"><label>Last Name</label><input type="text" placeholder="Sharma"/></div></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="you@example.com"/></div>
+          <div class="fg"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"/></div>
+          <div class="fg"><label>Role</label><select><option>Trustee Member</option><option>Resource Centre</option><option>Lawyer</option><option>Supporter</option></select></div>
+          <div class="fg"><label>Password</label><input type="password" placeholder="Create password"/></div>
+          <button class="bsub">Create Account</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ── ROUTER ── */
+function go(id){
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');p.style.display='none'});
+  const t=document.getElementById('page-'+id);
+  if(!t)return;
+  t.querySelectorAll('.rv').forEach(el=>el.classList.remove('vis'));
+  t.style.display='block';
+  requestAnimationFrame(()=>{
+    t.classList.add('active');
+    window.scrollTo({top:0,behavior:'instant'});
+    const nav=document.getElementById('nav');
+    const hasHero=t.querySelector('.ph');
+    if(hasHero&&id!=='login'){nav.classList.add('dh');nav.classList.remove('sc')}
+    else{nav.classList.remove('dh','sc')}
+    setTimeout(()=>{revealAll();runCounters()},80);
+  });
+  document.querySelectorAll('.nl').forEach(l=>l.classList.remove('al'));
+  if(id==='home')document.querySelector('.nl').classList.add('al');
+  else if(id==='events')document.querySelectorAll('.nl')[1].classList.add('al');
+}
+
+/* ── MORE DROPDOWN — click-based, no hover flicker ── */
+const moreMenu=document.getElementById('moreMenu');
+const moreBtn=document.getElementById('moreBtn');
+moreBtn.addEventListener('click',function(e){
+  e.stopPropagation();
+  moreMenu.classList.toggle('open');
+});
+document.addEventListener('click',function(e){
+  if(moreMenu&&!moreMenu.contains(e.target)){
+    moreMenu.classList.remove('open');
+  }
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape')moreMenu.classList.remove('open');
+});
+function goMenu(id){
+  moreMenu.classList.remove('open');
+  go(id);
+}
+
+/* ── SCROLL ── */
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('nav');
+  nav.classList.toggle('sc',window.scrollY>60);
+  document.querySelectorAll('.page.active .phb').forEach(el=>{
+    el.style.transform='translateY('+window.scrollY*0.3+'px)';
+  });
+  revealAll();
+},{passive:true});
+
+/* ── REVEAL ── */
+function revealAll(){
+  document.querySelectorAll('.rv:not(.vis)').forEach(el=>{
+    if(el.getBoundingClientRect().top<window.innerHeight-60)el.classList.add('vis');
+  });
+}
+
+/* ── COUNTERS ── */
+function runCounters(){
+  document.querySelectorAll('.sn[data-t]').forEach(el=>{
+    if(el.dataset.done)return;
+    el.dataset.done='1';
+    const target=+el.dataset.t,dur=1400,step=target/(dur/16);
+    let c=0;const ti=setInterval(()=>{c=Math.min(c+step,target);el.textContent=Math.round(c);if(c>=target)clearInterval(ti)},16);
+  });
+}
+
+/* ── DONATE AMOUNT ── */
+function selAmt(btn,val){
+  document.querySelectorAll('.amb').forEach(b=>b.classList.remove('sel'));
+  btn.classList.add('sel');
+  const cag=document.getElementById('cag');
+  if(cag)cag.style.display=val==='custom'?'flex':'none';
+}
+
+/* ── LOGIN TABS ── */
+function lgTab(tab,form){
+  document.querySelectorAll('.lgtb').forEach(t=>t.classList.remove('act'));
+  tab.classList.add('act');
+  document.getElementById('si').style.display=form==='si'?'block':'none';
+  document.getElementById('rg').style.display=form==='rg'?'block':'none';
+}
+
+/* ── INIT ── */
+window.addEventListener('load',()=>{
+  document.getElementById('page-home').style.display='block';
+  setTimeout(()=>{revealAll();runCounters()},150);
+});
+</script>
+</body>
+</html>
